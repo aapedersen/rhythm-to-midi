@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rhythm to MIDI</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <div class="masthead">
+          <p class="eyebrow">Microphone to MIDI</p>
+          <h1>Rhythm to MIDI</h1>
+          <p class="lede">Record a beat, melody, or clap pattern and export a simple MIDI clip for FL Studio or another DAW.</p>
+        </div>
+
+        <div class="transport" aria-label="Recorder controls">
+          <button id="recordButton" class="primary-button" type="button">
+            <span class="record-dot" aria-hidden="true"></span>
+            <span id="recordLabel">Start recording</span>
+          </button>
+          <button id="playButton" class="secondary-button" type="button" disabled>
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="playLabel">Play piano preview</span>
+          </button>
+          <button id="downloadButton" class="secondary-button" type="button" disabled>Download MIDI</button>
+          <button id="clearButton" class="ghost-button" type="button" disabled>Clear</button>
+        </div>
+
+        <section class="meter-panel" aria-label="Audio level and waveform">
+          <div class="level-row">
+            <span id="statusText">Ready for microphone access.</span>
+            <span id="timerText">00:00.0</span>
+          </div>
+          <canvas id="waveCanvas" width="1200" height="280" aria-label="Recorded waveform"></canvas>
+          <div class="level-track" aria-hidden="true">
+            <div id="levelBar"></div>
+          </div>
+        </section>
+
+        <section class="settings-grid" aria-label="Conversion settings">
+          <label>
+            Tempo
+            <input id="tempoInput" type="number" min="40" max="240" value="120">
+          </label>
+          <label>
+            Sensitivity
+            <input id="sensitivityInput" type="range" min="1" max="100" value="45">
+          </label>
+          <label>
+            Minimum note length
+            <select id="noteLengthInput">
+              <option value="0.08">Very short</option>
+              <option value="0.14" selected>Short</option>
+              <option value="0.25">Medium</option>
+            </select>
+          </label>
+          <label>
+            Volume boost <span id="volumeValue">100%</span>
+            <input id="volumeInput" type="range" min="25" max="300" value="100">
+          </label>
+          <label class="checkbox-label">
+            <input id="pitchToggle" type="checkbox" checked>
+            Estimate pitch
+          </label>
+        </section>
+
+        <section class="results" aria-label="Detected MIDI notes">
+          <div class="section-heading">
+            <h2>Detected notes</h2>
+            <span id="noteCount">0 notes</span>
+          </div>
+          <div id="notesList" class="notes-list">
+            <p class="empty-state">Recorded notes will appear here after you stop.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
